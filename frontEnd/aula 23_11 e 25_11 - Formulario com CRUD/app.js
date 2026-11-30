@@ -15,6 +15,27 @@
 //| - Persistência de dados com localStorage e JSON.                                                       |
 //|========================================================================================================|
 
+//|==================================================================================================|
+//|                             ACOMPANHAMENTO PEDAGÓGICO DO PROJETO                                 |
+//|==================================================================================================|
+//| Objetivo: Desenvolver uma aplicação de gerenciamento de contatos com persistência local.         |
+//|                                                                                                  |
+//| IMPLEMENTADO:                                                                                    |
+//| [X] Cadastro, edição e exclusão de contatos.                                                     |
+//| [X] Validação dos campos do formulário.                                                          |
+//| [X] Renderização dinâmica da tabela.                                                             |
+//| [X] Manipulação do DOM e eventos.                                                                |
+//| [X] Persistência e recuperação de dados com localStorage e JSON.                                 |
+//|                                                                                                  |
+//| PENDÊNCIAS:                                                                                      |
+//| [ ] Desenvolver a estilização CSS da aplicação.                                                  |
+//|                                                                                                  |
+//| MELHORIAS PROPOSTAS:                                                                             |
+//| [ ] Desenvolver uma identidade visual.                                                           |
+//| [ ] Aplicar conceitos de responsividade.                                                         |
+//| [ ] Melhorar a experiência de interação com os formulários.                                      |
+//|==================================================================================================|
+
 let contatos = conversaoArray();
 const barraLateral = document.getElementById("sidebar");
 const salvarButton = document.getElementById("salvar");

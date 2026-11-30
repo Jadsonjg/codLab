@@ -1,3 +1,11 @@
+/*|===================================================================================================|
+  |                                    PROJETO: SHOW DO MILHÃO                                        |
+  |===================================================================================================|
+  | Arquivo: styleIndex.css                                                                           |
+  | Responsável pela estilização da página inicial, seus elementos de apresentação,                  |
+  | botão de início e futura área de classificação dos participantes.                                 |
+  |===================================================================================================|*/
+
 body {
     display: flex;
     flex-direction: column;

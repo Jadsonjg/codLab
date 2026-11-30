@@ -1,3 +1,11 @@
+/*|===================================================================================================|
+  |                                    PROJETO: SHOW DO MILHÃO                                        |
+  |===================================================================================================|
+  | Arquivo: styleQuiz.css                                                                            |
+  | Responsável pela estilização da interface do quiz, incluindo questões, alternativas,              |
+  | informações de pontuação e controles de navegação.                                                |
+  |===================================================================================================|*/
+
 body {
     padding: 10rem;
     display: flex;

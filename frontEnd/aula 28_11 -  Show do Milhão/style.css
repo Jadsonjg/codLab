@@ -1,3 +1,11 @@
+/*|===================================================================================================|
+  |                                    PROJETO: SHOW DO MILHÃO                                        |
+  |===================================================================================================|
+  | Arquivo: style.css                                                                                |
+  | Responsável pela estilização da página de identificação do participante,                          |
+  | incluindo o posicionamento dos elementos e a apresentação do formulário.                          |
+  |===================================================================================================|*/
+
 body {
     padding: 10rem;
     display: flex;
