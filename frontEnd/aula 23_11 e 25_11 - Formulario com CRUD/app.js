@@ -1,5 +1,7 @@
-let contatos = [];
+let contatos = conversaoArray();
 const barraLateral = document.getElementById("sidebar");
+const salvarButton = document.getElementById("salvar");
+exibirContatos()
 let passou = ""
 
 //|=======================================================================================================================|
@@ -24,6 +26,8 @@ function mostrarFormulario() {
     document.getElementById("cidade").value = "";
 
     barraLateral.style.display = "inline";
+
+    salvarButton.onclick = adicionarContato
 };
 
 //|===============================================================================================|
@@ -46,6 +50,8 @@ function adicionarContato() {
     }
     contatos.push(novoContato);
 
+    
+    salvamentoLocal();
     exibirContatos();
     esconderFormulario();
 }
@@ -104,10 +110,12 @@ function salvarEdicao() {
         return 
     }
     contatos[indiceEditando] = buscarCamposFormulario()
+
+    salvamentoLocal()
     exibirContatos();
     esconderFormulario();
-    indiceEditando = null;
 
+    indiceEditando = null;
 }
 
 //|=====================================================================================================================|
@@ -124,8 +132,6 @@ function editarContato(index) {
     
     indiceEditando = index;
 
-    const salvarButton = document.getElementById("salvar");
-
     salvarButton.onclick = salvarEdicao
 }
 
@@ -135,6 +141,8 @@ function editarContato(index) {
 //|====================================================================================================================|
 function removerContato(index) {
     contatos.splice(index, 1);
+
+    salvamentoLocal();
     exibirContatos();
 }
 
@@ -168,8 +176,10 @@ function validar() {
     passou = true;
 }
 
-function conversaoTexto () {
-    const contatosTexto = JSON.stringify(contatos);
+function conversaoArray () {
+    return JSON.parse(localStorage.getItem("contatos")) || [];
 }
 
-
+function salvamentoLocal () {
+    localStorage.setItem("contatos", JSON.stringify(contatos));
+}
