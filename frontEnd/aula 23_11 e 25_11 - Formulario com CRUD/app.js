@@ -1,3 +1,20 @@
+//|========================================================================================================|
+//|                                      PROJETO: AGENDA DE CONTATOS                                       |
+//|========================================================================================================|
+//| Arquivo: app.js                                                                                        |
+//|                                                                                                        |
+//| Responsável pela lógica e pelo funcionamento da aplicação. Realiza o cadastro, edição, exclusão,       |
+//| validação e exibição dos contatos, utilizando a manipulação do DOM e arrays de objetos.                |
+//| Utiliza o localStorage para garantir a persistência dos dados entre os acessos à aplicação.            |
+//|                                                                                                        |
+//| Conceitos aplicados:                                                                                   |
+//| - Funções, escopos e retorno de valores;                                                               |
+//| - Arrays, objetos e métodos de manipulação;                                                            |
+//| - Manipulação dinâmica do DOM e eventos;                                                               |
+//| - Validação de formulários;                                                                            |
+//| - Persistência de dados com localStorage e JSON.                                                       |
+//|========================================================================================================|
+
 let contatos = conversaoArray();
 const barraLateral = document.getElementById("sidebar");
 const salvarButton = document.getElementById("salvar");
