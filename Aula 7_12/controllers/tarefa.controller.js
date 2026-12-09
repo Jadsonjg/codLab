@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { buscarTarefas, buscarTarefasPorId } from "../services/tarefas.service.js";
+import { atualizarTarefa, buscarTarefas, buscarTarefasPorId, criarTarefa, removerTarefas } from "../services/tarefas.service.js";
 
 export const tarefaRoutes = Router();
+
 tarefaRoutes.get('/tarefas', (req, res) => {
     try {
         const tarefas = buscarTarefas();
@@ -12,7 +13,6 @@ tarefaRoutes.get('/tarefas', (req, res) => {
         
     }
 });
-
 
 tarefaRoutes.get('/tarefas/:id', (req, res) => {
     try {
@@ -26,3 +26,39 @@ tarefaRoutes.get('/tarefas/:id', (req, res) => {
     }
 });
 
+tarefaRoutes.post('/tarefas', (req, res) => {
+    try {
+        let tarefa = req.body;
+        const novaTarefa = criarTarefa(tarefa);
+        res.json(novaTarefa)
+        
+    } catch (error) {
+        res.status(401).json({ error })
+    }
+});
+
+tarefaRoutes.put('/tarefas/:id', (req, res) => {
+    try {
+    let id = parseInt(req.params.id);
+    let tarefa = req.body;
+    let tarefaAtualizada = atualizarTarefa(id, tarefa);
+    res.json(tarefaAtualizada)
+
+    } catch (error) {
+    console.log(error)
+    res.status(404).send(error)
+}
+});
+
+tarefaRoutes.delete('/tarefas/:id', (req, res) =>{
+    try {
+        let id = parseInt(req.params.id);
+        removerTarefas(id);
+        res.json({
+            mensagem: "Tarefa removida com sucesso"
+        });
+    } catch (error) {
+        console.log(error)
+    res.status(404).send(error)
+    }
+});
