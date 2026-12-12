@@ -1,0 +1,93 @@
+:root {
+  --fundo: #eef2f6;
+  --superficie: #ffffff;
+  --texto: #14213d;
+  --apoio: #5b6577;
+  --borda: #d3dae4;
+  --verde: #0b7a4b;
+  --verde-escuro: #08603a;
+  --erro: #b3261e;
+  --erro-fundo: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.topo {
+  background: var(--verde);
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.topo h1 { margin: 0 0 .25rem; font-size: 2rem; }
+.topo p { margin: 0; opacity: .9; }
+
+main {
+  max-width: 640px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.bloco {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.bloco h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+
+.linha { display: flex; gap: .5rem; }
+
+input, select {
+  flex: 1;
+  min-width: 0;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+select { background: var(--superficie); color: var(--texto); font-family: inherit; }
+input:disabled, select:disabled { background: var(--fundo); }
+
+button {
+  padding: .6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--verde);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: var(--verde-escuro); }
+button:disabled { opacity: .6; cursor: wait; }
+
+:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+
+.resultado { margin-top: .75rem; }
+.resultado:empty { margin: 0; }
+.resultado dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.resultado dt { color: var(--apoio); }
+.resultado dd { margin: 0; font-weight: 600; }
+
+.erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+  padding: .6rem .75rem;
+  border-radius: 6px;
+}
+
+.apoio { color: var(--apoio); margin: .75rem 0 .25rem; font-size: .9rem; }
+
+.lista { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.lista li { padding: .45rem 0; border-top: 1px solid var(--borda); }
+.lista .codigo { display: inline-block; min-width: 3.5rem; font-weight: 700; color: var(--verde); }
+

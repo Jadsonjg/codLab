@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta Brasil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Consulta Brasil</h1>
+    <p>Dados públicos consultados ao vivo na BrasilAPI e no IBGE.</p>
+  </header>
+
+  <main>
+    <!-- 1) CEP -->
+    <section class="bloco">
+      <h2>Buscar CEP</h2>
+      <form id="form-cep" class="linha">
+        <input id="input-cep" type="text" placeholder="Ex.: 60175047" maxlength="9" required>
+        <button type="submit">Buscar CEP</button>
+      </form>
+      <div id="resultado-cep" class="resultado"></div>
+    </section>
+
+    <!-- 2) DDD -->
+    <section class="bloco">
+      <h2>Cidades de um DDD</h2>
+      <form id="form-ddd" class="linha">
+        <input id="input-ddd" type="text" placeholder="Ex.: 85" maxlength="2" required>
+        <button type="submit">Buscar DDD</button>
+      </form>
+      <div id="resultado-ddd" class="resultado"></div>
+    </section>
+
+    <!-- 3) Bancos -->
+    <section class="bloco">
+      <h2>Bancos do Brasil</h2>
+      <div class="linha">
+        <input id="input-banco" type="text" placeholder="Filtrar por nome ou código" disabled>
+        <button id="btn-bancos" type="button">Carregar bancos</button>
+      </div>
+      <p id="contagem-bancos" class="apoio"></p>
+      <ul id="lista-bancos" class="lista"></ul>
+    </section>
+
+    <!-- 4) Estados e cidades (IBGE) -->
+    <section class="bloco">
+      <h2>Estados e cidades</h2>
+      <div class="linha">
+        <select id="select-estado" aria-label="Estado" disabled>
+          <option value="">Carregando estados...</option>
+        </select>
+        <select id="select-cidade" aria-label="Cidade" disabled>
+          <option value="">Escolha um estado</option>
+        </select>
+      </div>
+      <p id="contagem-cidades" class="apoio" aria-live="polite"></p>
+      <div id="resultado-ibge" class="resultado"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
