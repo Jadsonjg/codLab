@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS contatos (
+	nome text,
+	telefone text,
+	cidade text
+);
+
+
+INSERT INTO contatos (nome, telefone, cidade) VALUES ('Jad', '857070707070', 'Fort'), ('Gabriel', '85985212375', 'Fortal'); 
+
+SELECT * FROM contatos;
+
+DELETE FROM contatos WHERE nome = 'Jadson'
+
+DELETE FROM contatos WHERE ctid = (SELECT ctid FROM contatos WHERE nome = 'Jadson' AND telefone = '85991105959' AND cidade = 'Fortaleza' LIMIT 1);
+
+ALTER TABLE contatos ADD COLUMN id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY;
