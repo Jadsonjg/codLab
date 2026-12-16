@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS contatos (
+	id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	nome text,
+	telefone text,
+	idade int,
+	cidade text
+);
+
+SELECT * FROM contatos;
+
+INSERT INTO contatos (nome, telefone, idade, cidade) VALUES ('Jadson', '85991105959', 27, 'Fortaleza');
+
+INSERT INTO contatos (nome, telefone, idade, cidade) VALUES ('Abner', '85987763502', 17, 'Fortaleza'),('Diogo', '85997330955', 18, 'Fortaleza'),('Ryan', '85988369007', 17, 'Fortaleza');
+
+SELECT * FROM contatos WHERE idade >= 18;
+
+SELECT * FROM contatos WHERE idade <= 18;
